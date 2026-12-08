@@ -84,5 +84,65 @@ int main() {
         std::cout << "Поймано " << e.what() << "\n";
     }
 
+
+    //4 Часть ЛР
+
+    //operator проверяет диапазон через прокси
+    try {
+        a[2] = 200;   
+    } catch (const std::invalid_argument& e) {
+        std::cout << "Поймано operator[] (диапазон): " << e.what() << "\n";
+    }
+
+    std::cout << "\n Часть 4 \n";
+
+    // Задание 1
+    std::cout << "a[2] = " << a[2] << "\n";   
+    a[2] = 100;                                
+    std::cout << "a после a[2] = 100: " << a << "\n";
+    try {
+        a[10] = 5;                             
+    } catch (const std::out_of_range& e) {
+        std::cout << "Поймано operator[]: " << e.what() << "\n";
+    }
+
+    // Задание 2
+    DynamicArray<int> a2 = a;
+    std::cout << "a == a2: " << (a == a2) << "\n";   
+    std::cout << "a != a2: " << (a != a2) << "\n";   
+    a2[0] = 99;
+    std::cout << "a == a2 после изменения: " << (a == a2) << "\n";  
+    std::cout << "a != a2 после изменения: " << (a != a2) << "\n";   
+
+    // Задание 3
+    DynamicArray<int> c(4);
+    DynamicArray<int> d(2);
+    for (int i = 0; i < c.getSize(); ++i) c.set(i, i + 1);
+    d.set(0, 10); d.set(1, 20);
+    std::cout << "c = " << c << "\n";
+    std::cout << "d = " << d << "\n";
+    c += d;
+    std::cout << "c += d: " << c << "\n";   
+    c -= d;
+    std::cout << "c -= d: " << c << "\n";  
+    c += 5;
+    std::cout << "c += 5: " << c << "\n";   
+    c -= 5;
+    std::cout << "c -= 5: " << c << "\n";   
+
+    // Задание 4
+    std::cout << "for (auto& x : c) x *= 2: ";
+    for (auto& x : c) {
+        x *= 2;   
+    }
+    std::cout << c << "\n";   // [2, 4, 6, 8]
+
+    std::cout << "for (const auto& x : c): ";
+    const DynamicArray<int>& constC = c;
+    for (const auto& x : constC) {
+        std::cout << x << " ";   // только чтение
+    }
+    std::cout << "\n";
+
     return 0;
 }
